@@ -4,14 +4,16 @@ import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import { DomainPropType, DomainTuple } from 'victory-core';
 import {
-  Chart,
-  ChartAxis,
-  ChartAxisProps,
-  ChartBar,
-  ChartGroup,
-  ChartThemeColor,
-  ChartVoronoiContainer,
+	ChartAxisProps
 } from '@patternfly/react-charts';
+import {
+	Chart,
+	ChartAxis,
+	ChartBar,
+	ChartGroup,
+	ChartThemeColor,
+	ChartVoronoiContainer
+} from '@patternfly/react-charts/victory';
 import { Alert, Card, CardBody, CardTitle } from '@patternfly/react-core';
 import {
   formatDate,
@@ -219,15 +221,15 @@ const PipelineRunsNumbersChartK8s: React.FC<PipelinesRunsNumbersChartProps> = ({
   }
 
   let xAxisStyle: ChartAxisProps['style'] = {
-    tickLabels: { fill: 'var(--pf-v5-global--Color--100)', fontSize: 12 },
+    tickLabels: { fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */, fontSize: 12 },
   };
   const yAxisStyle: ChartAxisProps['style'] = {
-    tickLabels: { fill: 'var(--pf-v5-global--Color--100)', fontSize: 12 },
+    tickLabels: { fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */, fontSize: 12 },
   };
   if (tickValues.length > 7) {
     xAxisStyle = {
       tickLabels: {
-        fill: 'var(--pf-v5-global--Color--100)',
+        fill: "var(--pf-t--temp--dev--tbd)"/* CODEMODS: original v5 color was --pf-v5-global--Color--100 */,
         angle: 320,
         fontSize: 10,
         textAnchor: 'end',

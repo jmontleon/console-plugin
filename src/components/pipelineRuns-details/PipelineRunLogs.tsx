@@ -196,7 +196,7 @@ const PipelineRunLogsComponent: React.FC<PipelineRunLogsProps> = ({
           data-test-id="logs-tasklist"
         >
           {taskCount > 0 ? (
-            <Nav onSelect={onNavSelect} theme="light">
+            <Nav onSelect={onNavSelect} >
               <NavList className="odc-pipeline-run-logs__nav">
                 {taskRunNames.map((taskRunName) => {
                   const taskRun = tRuns.find(

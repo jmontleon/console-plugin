@@ -1,12 +1,14 @@
 import * as React from 'react';
 import {
-  FormGroup,
-  Flex,
-  FlexItem,
-  Text,
-  FormSection,
-  Tile,
+	FormGroup,
+	Flex,
+	FlexItem,
+	Content,
+	FormSection
 } from '@patternfly/react-core';
+import {
+	Tile
+} from '@patternfly/react-core/deprecated';
 import { FormikValues, useFormikContext } from 'formik';
 import * as _ from 'lodash';
 import { useTranslation } from 'react-i18next';
@@ -37,11 +39,11 @@ const ConfigTypeSection: React.FC<ConfigTypeSectionProps> = ({
 
   return (
     <>
-      <Text>
+      <Content component="p">
         {t(
           'A GitHub App is already set up for this cluster. To use it, install the GitHub app on your personal account or GitHub organization.',
         )}
-      </Text>
+      </Content>
       <FormSection className="pf-v5-u-mt-0">
         <FormGroup fieldId="method">
           <Flex>

@@ -1,7 +1,7 @@
 import {
   BreadcrumbItem,
-  Text,
-  TextVariants,
+  Content,
+  ContentVariants,
   Tooltip,
 } from '@patternfly/react-core';
 import { Link } from 'react-router-dom-v5-compat';
@@ -63,7 +63,7 @@ const TaskRunDetailsPage = () => {
     <DetailsPage
       obj={data}
       headTitle={name}
-      title={<Text component={TextVariants.h1}>{resourceTitleFunc}</Text>}
+      title={<Content component={ContentVariants.h1}>{resourceTitleFunc}</Content>}
       baseURL={`/tasks/ns/${namespace}/${getReferenceForModel(
         TaskRunModel,
       )}/${name}/task-runs`}
