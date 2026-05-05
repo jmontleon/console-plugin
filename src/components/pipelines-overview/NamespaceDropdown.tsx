@@ -32,7 +32,10 @@ const NameSpaceDropdown: React.FC<NameSpaceDropdownProps> = ({
   const [isOpen, setValue] = React.useState(false);
   const canListNS = useFlag(FLAGS.CAN_LIST_NS);
   const toggleIsOpen = React.useCallback(() => setValue((v) => !v), []);
-  const setClosed = React.useCallback(() => setValue(false), []);
+  const setClosed = React.useCallback(
+    (_event?: React.MouseEvent<Element, MouseEvent>, _value?: string | number) => setValue(false),
+    [],
+  );
 
   const [projects, projectsLoaded] = useK8sWatchResource<Project[]>({
     isList: true,

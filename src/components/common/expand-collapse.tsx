@@ -15,14 +15,12 @@ export const ExpandCollapse: React.FC<ExpandCollapseProps> = ({
   dataTest,
   children,
 }) => {
-  const [isExpanded, toggleExpandCollapse] = React.useState(false);
   return (
     <ExpandableSection
       toggleTextExpanded={textExpanded}
       toggleTextCollapsed={textCollapsed}
-      onToggle={() => {
-        onToggle?.(!isExpanded);
-        toggleExpandCollapse(!isExpanded);
+      onToggle={(_event, expanded) => {
+        onToggle?.(expanded);
       }}
       data-test={dataTest}
     >

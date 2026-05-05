@@ -3,11 +3,7 @@
 .odc-task-run-log {
   display: flex;
   flex: 1;
-  padding: var(--pf-v5-global--spacer--xl);
-
-  .pf-v5-c-log-viewer__text {
-    white-space: pre;
-  }
+  padding: var(--pf-t--global--spacer--500);
 
   @include ansi-log-colors;
 }

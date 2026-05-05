@@ -22,7 +22,7 @@ const ResourceSidebarSample: React.FC<ResourceSidebarSampleProps> = ({
   const { t } = useTranslation('plugin__pipelines-console-plugin');
   return (
     <li className="co-resource-sidebar-item">
-      <Title headingLevel="h3" size="lg" className="pf-v5-u-mb-sm">
+      <Title headingLevel="h3" size="lg" className="pf-v6-u-mb-sm">
         <span className="pf-v5-u-text-transform-uppercase">
           {highlightText}
         </span>{' '}
@@ -142,7 +142,7 @@ const ResourceSidebarSnippet: React.FC<ResourceSidebarSnippetProps> = ({
 
   return (
     <li className="co-resource-sidebar-item">
-      <Title headingLevel="h3" size="lg" className="pf-v5-u-mb-sm">
+      <Title headingLevel="h3" size="lg" className="pf-v6-u-mb-sm">
         <span className="pf-v5-u-text-transform-uppercase">
           {highlightText}
         </span>{' '}

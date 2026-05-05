@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { FocusTrap, Menu, MenuList, MenuItem } from '@patternfly/react-core';
+import { FocusTrap, Menu, MenuList, MenuItem, MenuItemProps } from '@patternfly/react-core';
 import { useTranslation } from 'react-i18next';
 import useAutoComplete from './useAutoComplete';
 import { WithScrollContainer } from '../pipelines-tasks/tasks-details-pages/events/dom-utils';
@@ -55,7 +55,7 @@ const AutoCompletePopover: React.FC<AutoCompletePopoverProps> = ({
             <FocusTrap {...focusTrapProps}>
               <Menu
                 style={{ maxHeight: 200, overflow: 'auto', width: menuWidth }}
-                onSelect={(event, itemId: number) => {
+                onSelect={(event, itemId: MenuItemProps['itemId']) => {
                   const text = options[itemId];
                   if (text) {
                     insertAutoComplete(text);
