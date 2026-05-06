@@ -1,3 +1,5 @@
+import * as dagre from '@dagrejs/dagre';
+
 export enum AddNodeDirection {
   /**
    * Rules today:

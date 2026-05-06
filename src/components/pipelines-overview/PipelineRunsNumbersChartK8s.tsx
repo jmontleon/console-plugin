@@ -4,11 +4,9 @@ import classNames from 'classnames';
 import { useTranslation } from 'react-i18next';
 import { DomainPropType, DomainTuple } from 'victory-core';
 import {
-	ChartAxisProps
-} from '@patternfly/react-charts';
-import {
 	Chart,
 	ChartAxis,
+	ChartAxisProps,
 	ChartBar,
 	ChartGroup,
 	ChartThemeColor,
