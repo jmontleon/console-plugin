@@ -7,12 +7,18 @@ type CatalogBadgesProps = {
   badges: CatalogItemBadge[];
 };
 
+const colorMap: Record<string, string> = {
+  cyan: 'teal',
+};
+
+const mapColor = (color: string) => (colorMap[color] || color) as React.ComponentProps<typeof Label>['color'];
+
 const CatalogBadges: React.FC<CatalogBadgesProps> = ({ badges }) => (
   <div className="odc-catalog-badges">
     {badges?.map((badge, index) => (
       <Label
         className="odc-catalog-badges__label"
-        color={badge.color}
+        color={mapColor(badge.color)}
         icon={badge.icon}
         variant={badge.variant}
         key={index}

@@ -8,7 +8,7 @@ import {
   getEdgesFromNodes,
   getSpacerNodes,
 } from '@patternfly/react-topology';
-import * as dagre from 'dagre';
+import * as dagre from '@dagrejs/dagre';
 import * as _ from 'lodash';
 import { TFunction } from 'react-i18next';
 import {

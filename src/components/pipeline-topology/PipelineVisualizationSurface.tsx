@@ -16,7 +16,7 @@ import {
   GRAPH_POSITION_CHANGE_EVENT,
   ComponentFactory,
 } from '@patternfly/react-topology';
-import Measure from 'react-measure';
+
 import {
   DROP_SHADOW_SPACING,
   NODE_HEIGHT,
@@ -48,6 +48,19 @@ const PipelineVisualizationSurface: React.FC<
   const [maxSize, setMaxSize] = React.useState(null);
   const [width, setWidth] = React.useState(null);
   const storedGraphModel = React.useRef(null);
+  const measureRef = React.useRef<HTMLDivElement>(null);
+
+  React.useEffect(() => {
+    const element = measureRef.current;
+    if (!element) return;
+    const observer = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        setWidth(entry.contentRect.width);
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   const layout: PipelineLayout = model.graph.layout as PipelineLayout;
 
@@ -165,40 +178,31 @@ const PipelineVisualizationSurface: React.FC<
   );
 
   return (
-    <Measure
-      bounds
-      onResize={(contentRect) => {
-        setWidth(contentRect.bounds?.width);
-      }}
-    >
-      {({ measureRef }) => (
-        <div ref={measureRef}>
-          <div
-            style={{
-              height: noScrollbar
-                ? maxSize?.height
-                : Math.min(
-                    (GRAPH_MAX_HEIGHT_PERCENT / 100) * window.innerHeight,
-                    maxSize?.height,
-                  ),
-              width: noScrollbar
-                ? maxSize?.width
-                : Math.min(maxSize?.width, width),
-            }}
-          >
-            <VisualizationProvider controller={vis}>
-              {showControlBar ? (
-                <TopologyView controlBar={controlBar(vis)}>
-                  <VisualizationSurface />
-                </TopologyView>
-              ) : (
-                <VisualizationSurface />
-              )}
-            </VisualizationProvider>
-          </div>
-        </div>
-      )}
-    </Measure>
+    <div ref={measureRef}>
+      <div
+        style={{
+          height: noScrollbar
+            ? maxSize?.height
+            : Math.min(
+                (GRAPH_MAX_HEIGHT_PERCENT / 100) * window.innerHeight,
+                maxSize?.height,
+              ),
+          width: noScrollbar
+            ? maxSize?.width
+            : Math.min(maxSize?.width, width),
+        }}
+      >
+        <VisualizationProvider controller={vis}>
+          {showControlBar ? (
+            <TopologyView controlBar={controlBar(vis)}>
+              <VisualizationSurface />
+            </TopologyView>
+          ) : (
+            <VisualizationSurface />
+          )}
+        </VisualizationProvider>
+      </div>
+    </div>
   );
 };
 
