@@ -51,9 +51,8 @@ const TaskKebab: React.FC<TasksKebabProps> = ({ obj }) => {
           isExpanded={isOpen}
           id={KEBAB_BUTTON_ID}
           data-test={KEBAB_BUTTON_ID}
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       isOpen={isOpen}
       isPlain={false}
@@ -64,7 +63,7 @@ const TaskKebab: React.FC<TasksKebabProps> = ({ obj }) => {
   );
 };
 
-const TaskRow: React.FC<RowProps<TaskKind>> = ({ activeColumnIDs, obj }) => {
+const TaskRow: React.FC<RowProps<TaskKind>> = ({ activeColumnIDs, obj, index }) => {
   const { t } = useTranslation('plugin__pipelines-console-plugin');
 
   return (
@@ -89,7 +88,7 @@ const TaskRow: React.FC<RowProps<TaskKind>> = ({ activeColumnIDs, obj }) => {
       </TableData>
       <TableData
         activeColumnIDs={activeColumnIDs}
-        className="dropdown-kebab-pf pf-v5-c-table__action"
+        className="dropdown-kebab-pf pf-v6-c-table__action"
         id=""
       >
         <TaskKebab obj={obj} />

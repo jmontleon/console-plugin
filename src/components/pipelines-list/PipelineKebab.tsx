@@ -256,13 +256,12 @@ const PipelineKebab: React.FC<PipelineKebabProps> = ({
           isExpanded={isOpen}
           id={KEBAB_BUTTON_ID}
           data-test={KEBAB_BUTTON_ID}
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       isOpen={isOpen}
       isPlain={false}
-      popperProps={{ position: 'right' }}
+      popperProps={{ placement: 'bottom-end' }}
     >
       <DropdownList>{dropdownItems}</DropdownList>
     </Dropdown>

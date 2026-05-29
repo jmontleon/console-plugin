@@ -3,9 +3,11 @@ import {
   FormGroup,
   Flex,
   FlexItem,
-  Text,
+  Content,
   FormSection,
-  Tile,
+  Card,
+  CardHeader,
+  CardTitle,
 } from '@patternfly/react-core';
 import { FormikValues, useFormikContext } from 'formik';
 import * as _ from 'lodash';
@@ -37,39 +39,55 @@ const ConfigTypeSection: React.FC<ConfigTypeSectionProps> = ({
 
   return (
     <>
-      <Text>
+      <Content>
         {t(
           'A GitHub App is already set up for this cluster. To use it, install the GitHub app on your personal account or GitHub organization.',
         )}
-      </Text>
-      <FormSection className="pf-v5-u-mt-0">
+      </Content>
+      <FormSection className="pf-v6-u-mt-0">
         <FormGroup fieldId="method">
           <Flex>
             <FlexItem span={3}>
-              <Tile
+              <Card
                 data-test="github"
-                title={t('Use GitHub App')}
-                onClick={() =>
-                  setFieldValue(
-                    `${fieldPrefix}method`,
-                    PacConfigurationTypes.GITHUB,
-                  )
-                }
+                isClickable
+                isSelectable
                 isSelected={method === PacConfigurationTypes.GITHUB}
-              />
+              >
+                <CardHeader
+                  selectableActions={{
+                    onClickAction: () =>
+                      setFieldValue(
+                        `${fieldPrefix}method`,
+                        PacConfigurationTypes.GITHUB,
+                      ),
+                    selectableActionAriaLabel: t('Use GitHub App'),
+                  }}
+                >
+                  <CardTitle>{t('Use GitHub App')}</CardTitle>
+                </CardHeader>
+              </Card>
             </FlexItem>
             <FlexItem span={3}>
-              <Tile
+              <Card
                 data-test="webhook"
-                title={t('Setup a webhook')}
-                onClick={() =>
-                  setFieldValue(
-                    `${fieldPrefix}method`,
-                    PacConfigurationTypes.WEBHOOK,
-                  )
-                }
+                isClickable
+                isSelectable
                 isSelected={method === PacConfigurationTypes.WEBHOOK}
-              />
+              >
+                <CardHeader
+                  selectableActions={{
+                    onClickAction: () =>
+                      setFieldValue(
+                        `${fieldPrefix}method`,
+                        PacConfigurationTypes.WEBHOOK,
+                      ),
+                    selectableActionAriaLabel: t('Setup a webhook'),
+                  }}
+                >
+                  <CardTitle>{t('Setup a webhook')}</CardTitle>
+                </CardHeader>
+              </Card>
             </FlexItem>
           </Flex>
         </FormGroup>

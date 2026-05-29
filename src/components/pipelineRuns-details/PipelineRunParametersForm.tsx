@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { PageSection } from '@patternfly/react-core';
+import { Page, PageSection } from '@patternfly/react-core';
 import { Formik } from 'formik';
 import * as _ from 'lodash';
 import { useTranslation } from 'react-i18next';
@@ -21,28 +21,30 @@ const PipelineRunParametersForm: React.FC<PipelineRunParametersFormProps> = ({
     <>
       <Formik initialValues={initialValues} onSubmit={null}>
         {() => (
-          <PageSection
-            variant="light"
-            isFilled
-            className="pipelines-console-plugin__page-section-width pf-v5-u-p-0 pipelines-console-plugin__background-transparent"
-          >
-            <PipelineRunParameters
-              fieldName="parameters"
-              isReadOnly
-              nameLabel={t('Name')}
-              nameFieldName="name"
-              valueLabel={t('Value')}
-              valueFieldName="value"
-              emptyMessage={t(
-                'No parameters are associated with this PipelineRun.',
-              )}
-              emptyValues={{
-                name: '',
-                value: '',
-              }}
-              className="pipelines-console-plugin__background-transparent"
-            />
-          </PageSection>
+          <Page>
+            <PageSection
+              variant="default"
+              isFilled
+              className="pipelines-console-plugin__page-section-width pf-v6-u-p-0 pipelines-console-plugin__background-transparent"
+            >
+              <PipelineRunParameters
+                fieldName="parameters"
+                isReadOnly
+                nameLabel={t('Name')}
+                nameFieldName="name"
+                valueLabel={t('Value')}
+                valueFieldName="value"
+                emptyMessage={t(
+                  'No parameters are associated with this PipelineRun.',
+                )}
+                emptyValues={{
+                  name: '',
+                  value: '',
+                }}
+                className="pipelines-console-plugin__background-transparent"
+              />
+            </PageSection>
+          </Page>
         )}
       </Formik>
     </>

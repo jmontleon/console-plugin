@@ -71,14 +71,14 @@ const useTektonHubTasksProvider: ExtensionHook<CatalogItem[]> = ({
   const [normalizedTektonHubTasks, setNormalizedTektonHubTasks] =
     React.useState<CatalogItem<TektonHubTask>[]>([]);
 
-  const canCreateTask = useAccessReview({
+  const [canCreateTask] = useAccessReview({
     group: TaskModel.apiGroup,
     resource: TaskModel.plural,
     namespace,
     verb: 'create',
   });
 
-  const canUpdateTask = useAccessReview({
+  const [canUpdateTask] = useAccessReview({
     group: TaskModel.apiGroup,
     resource: TaskModel.plural,
     namespace,

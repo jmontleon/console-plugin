@@ -1,7 +1,7 @@
 import * as React from 'react';
-import { Icon, Split, SplitItem } from '@patternfly/react-core';
+import { Split, SplitItem } from '@patternfly/react-core';
 import { ExclamationTriangleIcon } from '@patternfly/react-icons/dist/esm/icons/exclamation-triangle-icon';
-import { global_warning_color_100 as warningColor } from '@patternfly/react-tokens/dist/js/global_warning_color_100';
+import { t_global_color_status_warning_default as warningColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_warning_default';
 import { Trans, useTranslation } from 'react-i18next';
 import { PipelineKind } from '../../types';
 import TriggerTemplateSelector from './TriggerTemplateSelector';
@@ -17,11 +17,7 @@ const RemoveTriggerForm: React.FC<RemoveTriggerFormProps> = (props) => {
 
   return (
     <Split className="odc-modal-content" hasGutter>
-      <SplitItem>
-        <Icon size="md">
-          <ExclamationTriangleIcon color={warningColor.value} />
-        </Icon>
-      </SplitItem>
+      <SplitItem component={<ExclamationTriangleIcon color={warningColor.value} />} />
       <SplitItem isFilled>
         <p className="co-break-word">
           <Trans t={t}>

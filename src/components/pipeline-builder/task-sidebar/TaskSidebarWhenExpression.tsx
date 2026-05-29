@@ -68,8 +68,8 @@ const TaskSidebarWhenExpression: React.FC<TaskSidebarWhenExpressionProps> = (
                   aria-label={removeWhenExpressionLabel}
                   variant={ButtonVariant.plain}
                   type={ButtonType.button}
+                  icon={<MinusCircleIcon />}
                 >
-                  <MinusCircleIcon />
                   <span className="opp-task-sidebar-when-expression__control-label">
                     {removeWhenExpressionLabel}
                   </span>

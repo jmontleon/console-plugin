@@ -120,7 +120,7 @@ const ApprovalTaskActionDropdown: React.FC<ApprovalTaskActionDropdownProps> = ({
       return (
         (
           <Spinner
-            className="pf-v5-u-mr-xs"
+            className="pf-v6-u-mr-xs"
             size="sm"
             aria-label={t('Checking authorization...')}
           />
@@ -168,13 +168,12 @@ const ApprovalTaskActionDropdown: React.FC<ApprovalTaskActionDropdownProps> = ({
             isExpanded={isOpen}
             id={KEBAB_BUTTON_ID}
             data-test={KEBAB_BUTTON_ID}
-          >
-            <EllipsisVIcon />
-          </MenuToggle>
+            icon={<EllipsisVIcon />}
+          />
         )}
         isOpen={isOpen && !isDropdownDisabled}
         isPlain={false}
-        popperProps={{ position: 'right' }}
+        popperProps={{ placement: 'bottom-end' }}
       >
         <DropdownList>{dropdownItems}</DropdownList>
       </Dropdown>
@@ -192,13 +191,12 @@ const ApprovalTaskActionDropdown: React.FC<ApprovalTaskActionDropdownProps> = ({
           isExpanded={isOpen}
           id={KEBAB_BUTTON_ID}
           data-test={KEBAB_BUTTON_ID}
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       isOpen={isOpen}
       isPlain={false}
-      popperProps={{ position: 'right' }}
+      popperProps={{ placement: 'bottom-end' }}
     >
       <DropdownList>{dropdownItems}</DropdownList>
     </Dropdown>

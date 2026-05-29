@@ -22,7 +22,7 @@ const ResourceSidebarSample: React.FC<ResourceSidebarSampleProps> = ({
   const { t } = useTranslation('plugin__pipelines-console-plugin');
   return (
     <li className="co-resource-sidebar-item">
-      <Title headingLevel="h3" size="lg" className="pf-v5-u-mb-sm">
+      <Title headingLevel="h3" size="lg" className="pf-v6-u-mb-sm">
         <span className="pf-v5-u-text-transform-uppercase">
           {highlightText}
         </span>{' '}
@@ -43,8 +43,8 @@ const ResourceSidebarSample: React.FC<ResourceSidebarSampleProps> = ({
             data-test="load-sample"
             isInline
             onClick={() => loadSampleYaml(id, yaml, reference)}
+            icon={<PasteIcon className="co-icon-space-r" />}
           >
-            <PasteIcon className="co-icon-space-r" />
             {t('Try it')}
           </Button>
         </LevelItem>
@@ -55,8 +55,8 @@ const ResourceSidebarSample: React.FC<ResourceSidebarSampleProps> = ({
             data-test="download-sample"
             isInline
             onClick={() => downloadSampleYaml(id, yaml, reference)}
+            icon={<DownloadIcon className="co-icon-space-r" />}
           >
-            <DownloadIcon className="co-icon-space-r" />
             {t('Download YAML')}
           </Button>
         </LevelItem>
@@ -142,7 +142,7 @@ const ResourceSidebarSnippet: React.FC<ResourceSidebarSnippetProps> = ({
 
   return (
     <li className="co-resource-sidebar-item">
-      <Title headingLevel="h3" size="lg" className="pf-v5-u-mb-sm">
+      <Title headingLevel="h3" size="lg" className="pf-v6-u-mb-sm">
         <span className="pf-v5-u-text-transform-uppercase">
           {highlightText}
         </span>{' '}
@@ -151,8 +151,7 @@ const ResourceSidebarSnippet: React.FC<ResourceSidebarSnippetProps> = ({
       <p>{description}</p>
       <Level>
         <LevelItem>
-          <Button type="button" variant="link" isInline onClick={insertSnippet}>
-            <PasteIcon className="co-icon-space-r" />
+          <Button type="button" variant="link" isInline onClick={insertSnippet} icon={<PasteIcon className="co-icon-space-r" />}>
             {t('Insert snippet')}
           </Button>
         </LevelItem>
@@ -162,18 +161,9 @@ const ResourceSidebarSnippet: React.FC<ResourceSidebarSnippetProps> = ({
             variant="link"
             isInline
             onClick={toggleYamlPreview}
+            icon={yamlPreviewOpen ? <ChevronDownIcon className="co-icon-space-l" /> : <ChevronRightIcon className="co-icon-space-l" />}
           >
-            {yamlPreviewOpen ? (
-              <>
-                {t('Hide YAML')}
-                <ChevronDownIcon className="co-icon-space-l" />
-              </>
-            ) : (
-              <>
-                {t('Show YAML')}
-                <ChevronRightIcon className="co-icon-space-l" />
-              </>
-            )}
+            {yamlPreviewOpen ? t('Hide YAML') : t('Show YAML')}
           </Button>
         </LevelItem>
       </Level>

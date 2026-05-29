@@ -126,13 +126,12 @@ const TaskRunKebab: React.FC<TaskRunKebabProps> = ({ obj }) => {
           isExpanded={isOpen}
           id={KEBAB_BUTTON_ID}
           data-test={KEBAB_BUTTON_ID}
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       isOpen={isOpen}
       isPlain={false}
-      popperProps={{ position: 'right' }}
+      popperProps={{ placement: 'bottom-end' }}
     >
       <DropdownList>{dropdownItems}</DropdownList>
     </Dropdown>
@@ -142,6 +141,7 @@ const TaskRunKebab: React.FC<TaskRunKebabProps> = ({ obj }) => {
 const TaskRunsRow: React.FC<RowProps<TaskRunKind>> = ({
   activeColumnIDs,
   obj,
+  index,
 }) => {
   const { t } = useTranslation('plugin__pipelines-console-plugin');
   const {isResourceManagedByKueue} = useMultiClusterProxyService({ labels: obj?.metadata?.labels });
@@ -252,7 +252,7 @@ const TaskRunsRow: React.FC<RowProps<TaskRunKind>> = ({
       <TableData
         activeColumnIDs={activeColumnIDs}
         id=""
-        className="dropdown-kebab-pf pf-v5-c-table__action"
+        className="dropdown-kebab-pf pf-v6-c-table__action"
       >
         <TaskRunKebab obj={obj} />
       </TableData>

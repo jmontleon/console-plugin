@@ -85,20 +85,20 @@ const TaskSidebar: React.FC<TaskSidebarProps> = (props) => {
 
   return (
     <Stack className="opp-task-sidebar">
-      <StackItem className="co-sidebar-dismiss  clearfix">
+      <StackItem className="co-sidebar-dismiss  clearfix" component={
         <CloseButton
           onClick={onClose}
           dataTestID="sidebar-close-button"
           // ClassName="co-close-button--float-right co-sidebar-dismiss__close-button"
         />
-      </StackItem>
-      <StackItem className="opp-task-sidebar__header">
+      } />
+      <StackItem className="opp-task-sidebar__header" component={
         <TaskSidebarHeader
           taskResource={taskResource}
           removeThisTask={() => onRemoveTask(thisTask.name)}
         />
-      </StackItem>
-      <StackItem className="opp-task-sidebar__content pf-v5-c-form">
+      } />
+      <StackItem className="opp-task-sidebar__content pf-v6-c-form">
         <TaskSidebarName
           name={`${formikTaskReference}.name`}
           taskName={taskResource.metadata.name}

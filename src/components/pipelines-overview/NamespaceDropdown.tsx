@@ -82,6 +82,7 @@ const NameSpaceDropdown: React.FC<NameSpaceDropdownProps> = ({
         )}
         className="pipeline-overview__variable-dropdown"
         isScrollable
+        popperProps={{ appendTo: 'inline' as unknown as HTMLElement }}
       >
         <DropdownList>
           {_.map(optionItems, (name, key) => (

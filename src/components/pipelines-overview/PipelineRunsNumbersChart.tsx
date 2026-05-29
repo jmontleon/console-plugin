@@ -6,12 +6,11 @@ import { DomainPropType, DomainTuple } from 'victory-core';
 import {
   Chart,
   ChartAxis,
-  ChartAxisProps,
   ChartBar,
   ChartGroup,
   ChartThemeColor,
   ChartVoronoiContainer,
-} from '@patternfly/react-charts';
+} from '@patternfly/react-charts/victory';
 import { Alert, Card, CardBody, CardTitle } from '@patternfly/react-core';
 import { useFlag } from '@openshift-console/dynamic-plugin-sdk';
 import {
@@ -207,16 +206,16 @@ const PipelinesRunsNumbersChart: React.FC<PipelinesRunsNumbersChartProps> = ({
     domainValue.y = [minY, maxY];
   }
 
-  let xAxisStyle: ChartAxisProps['style'] = {
-    tickLabels: { fill: 'var(--pf-v5-global--Color--100)', fontSize: 12 },
+  let xAxisStyle: React.ComponentProps<typeof ChartAxis>['style'] = {
+    tickLabels: { fill: 'var(--pf-t--global--text--color--regular)', fontSize: 12 },
   };
-  const yAxisStyle: ChartAxisProps['style'] = {
-    tickLabels: { fill: 'var(--pf-v5-global--Color--100)', fontSize: 12 },
+  const yAxisStyle: React.ComponentProps<typeof ChartAxis>['style'] = {
+    tickLabels: { fill: 'var(--pf-t--global--text--color--regular)', fontSize: 12 },
   };
   if (tickValues.length > 7) {
     xAxisStyle = {
       tickLabels: {
-        fill: 'var(--pf-v5-global--Color--100)',
+        fill: 'var(--pf-t--global--text--color--regular)',
         angle: 320,
         fontSize: 10,
         textAnchor: 'end',
@@ -246,7 +245,7 @@ const PipelinesRunsNumbersChart: React.FC<PipelinesRunsNumbersChartProps> = ({
               variant="danger"
               isInline
               title={t('Unable to load pipeline runs')}
-              className="pf-v5-u-mb-md pf-v5-u-mt-lg"
+              className="pf-v6-u-mb-md pf-v6-u-mt-lg"
             />
           ) : (
             <div className="pipeline-overview__number-of-plr-card__bar-chart-div">
@@ -282,7 +281,7 @@ const PipelinesRunsNumbersChart: React.FC<PipelinesRunsNumbersChartProps> = ({
                   </ChartGroup>
                 </Chart>
               ) : (
-                <div className="pipeline-overview__number-of-plr-card__loading pf-v5-u-h-100">
+                <div className="pipeline-overview__number-of-plr-card__loading pf-v6-u-h-100">
                   <LoadingInline />
                 </div>
               )}

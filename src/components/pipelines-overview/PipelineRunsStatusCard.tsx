@@ -5,7 +5,6 @@ import { DomainPropType, DomainTuple } from 'victory-core';
 import {
   Chart,
   ChartAxis,
-  ChartAxisProps,
   ChartDonut,
   ChartGroup,
   ChartLabel,
@@ -25,7 +24,7 @@ import {
 import { chart_color_black_200 as othersColor } from '@patternfly/react-tokens/dist/js/chart_color_black_200';
 import { chart_color_black_500 as cancelledColor } from '@patternfly/react-tokens/dist/js/chart_color_black_500';
 import { chart_color_green_400 as successColor } from '@patternfly/react-tokens/dist/js/chart_color_green_400';
-import { global_danger_color_100 as failureColor } from '@patternfly/react-tokens/dist/js/global_danger_color_100';
+import { t_global_color_status_danger_default as failureColor } from '@patternfly/react-tokens/dist/js/t_global_color_status_danger_default';
 import { chart_color_blue_300 as runningColor } from '@patternfly/react-tokens/dist/js/chart_color_blue_300';
 import { useFlag } from '@openshift-console/dynamic-plugin-sdk';
 import {
@@ -315,16 +314,16 @@ const PipelinesRunsStatusCard: React.FC<PipelinesRunsStatusCardProps> = ({
       break;
   }
 
-  let xAxisStyle: ChartAxisProps['style'] = {
-    tickLabels: { fill: 'var(--pf-v5-global--Color--100)' },
+  let xAxisStyle: React.ComponentProps<typeof ChartAxis>['style'] = {
+    tickLabels: { fill: 'var(--pf-t--global--text--color--regular)' },
   };
-  const yAxisStyle: ChartAxisProps['style'] = {
-    tickLabels: { fill: 'var(--pf-v5-global--Color--100)' },
+  const yAxisStyle: React.ComponentProps<typeof ChartAxis>['style'] = {
+    tickLabels: { fill: 'var(--pf-t--global--text--color--regular)' },
   };
   if (tickValues?.length > 7) {
     xAxisStyle = {
       tickLabels: {
-        fill: 'var(--pf-v5-global--Color--100)',
+        fill: 'var(--pf-t--global--text--color--regular)',
         angle: 320,
         fontSize: 10,
         textAnchor: 'end',
@@ -421,7 +420,7 @@ const PipelinesRunsStatusCard: React.FC<PipelinesRunsStatusCardProps> = ({
               variant="danger"
               isInline
               title={t('Unable to load PipelineRun status')}
-              className="pf-v5-u-mb-md"
+              className="pf-v6-u-mb-md"
             />
           ) : (
             <Grid>
@@ -446,7 +445,7 @@ const PipelinesRunsStatusCard: React.FC<PipelinesRunsStatusCardProps> = ({
                           data={legendData}
                           style={{
                             labels: {
-                              fill: 'var(--pf-v5-global--Color--100)',
+                              fill: 'var(--pf-t--global--text--color--regular)',
                               fontSize: 14,
                             },
                           }}
@@ -456,7 +455,7 @@ const PipelinesRunsStatusCard: React.FC<PipelinesRunsStatusCardProps> = ({
                       subTitleComponent={
                         <ChartLabel
                           style={{
-                            fill: 'var(--pf-v5-global--Color--400)',
+                            fill: 'var(--pf-t--global--text--color--400)',
                             fontSize: 14,
                           }}
                         />
@@ -467,7 +466,7 @@ const PipelinesRunsStatusCard: React.FC<PipelinesRunsStatusCardProps> = ({
                       titleComponent={
                         <ChartLabel
                           style={{
-                            fill: 'var(--pf-v5-global--Color--100)',
+                            fill: 'var(--pf-t--global--text--color--regular)',
                             fontSize: 24,
                           }}
                         />

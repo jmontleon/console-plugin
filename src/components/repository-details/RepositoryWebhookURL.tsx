@@ -15,7 +15,7 @@ const RepositoryWebhookURL = () => {
     <>
       {loaded && (
         <ClipboardCopy isReadOnly hoverTip="Copy" clickTip="Copied">
-          {pac?.data?.['controller-url']}
+          {pac?.data?.['controller-url'] ?? ''}
         </ClipboardCopy>
       )}
     </>

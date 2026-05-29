@@ -131,10 +131,8 @@ describe('pipelineQuickSearchDetails', () => {
       );
       await waitFor(() => {
         expect(
-          getByRole('button', { name: 'Install and add' }).getAttribute(
-            'aria-disabled',
-          ),
-        ).toBe('true');
+          getByRole('button', { name: 'Install and add' }),
+        ).toBeDisabled();
       });
     });
 
@@ -145,8 +143,8 @@ describe('pipelineQuickSearchDetails', () => {
       );
       await waitFor(() => {
         expect(
-          getByRole('button', { name: 'Add' }).getAttribute('aria-disabled'),
-        ).toBe('false');
+          getByRole('button', { name: 'Add' }),
+        ).not.toHaveAttribute('aria-disabled');
       });
     });
 
@@ -156,8 +154,8 @@ describe('pipelineQuickSearchDetails', () => {
       );
       await waitFor(() => {
         expect(
-          getByRole('button', { name: 'Add' }).getAttribute('aria-disabled'),
-        ).toBe('false');
+          getByRole('button', { name: 'Add' }),
+        ).not.toHaveAttribute('aria-disabled');
       });
     });
 

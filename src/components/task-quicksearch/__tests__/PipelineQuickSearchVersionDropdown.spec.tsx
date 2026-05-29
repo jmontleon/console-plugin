@@ -84,9 +84,12 @@ describe('pipelineQuickSearchVersionDropdown', () => {
     );
     const taskDropdown = queryByTestId('task-version');
     fireEvent.click(taskDropdown);
+    await waitFor(() => {
+      expect(screen.getByText('0.2')).toBeTruthy();
+    });
     const latest = screen.getByText('0.2');
     fireEvent.click(latest);
-    act(() => {
+    await act(async () => {
       expect(onChange).toHaveBeenCalledWith('0.2');
     });
   });

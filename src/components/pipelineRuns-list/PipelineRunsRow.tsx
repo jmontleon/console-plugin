@@ -52,7 +52,7 @@ export const tableColumnClasses = {
   started: 'pf-m-hidden pf-m-visible-on-lg',
   duration: 'pf-m-hidden pf-m-visible-on-xl',
   branch: 'pf-m-hidden pf-m-visible-on-xl pf-m-width-5',
-  actions: 'dropdown-kebab-pf pf-v5-c-table__action',
+  actions: 'dropdown-kebab-pf pf-v6-c-table__action',
 };
 
 type PLRStatusProps = {
@@ -119,7 +119,7 @@ const PipelineRunRowTable = ({
             <>
               {obj?.metadata?.annotations?.[chainsSignedAnnotation] ===
               'true' ? (
-                <Tooltip content={t('Signed')}>
+                <Tooltip content={t('Signed')} appendTo="inline">
                   <div className="opp-pipeline-run-list__signed-indicator">
                     <SignedBadgeIcon />
                   </div>
@@ -131,14 +131,14 @@ const PipelineRunRowTable = ({
               obj?.metadata?.annotations?.[
                 RESOURCE_LOADED_FROM_RESULTS_ANNOTATION
               ] === 'true' ? (
-                <Tooltip content={t('Archived in Tekton results')}>
+                <Tooltip content={t('Archived in Tekton results')} appendTo="inline">
                   <div className="opp-pipeline-run-list__results-indicator">
                     <ArchiveIcon />
                   </div>
                 </Tooltip>
               ) : null}
               {obj.spec?.managedBy === PIPELINE_RUN_MANAGED_BY_KUEUE_LABEL ? (
-                <Tooltip content={t('Multicluster Pipeline Run')}>
+                <Tooltip content={t('Multicluster Pipeline Run')} appendTo="inline">
                   <MulticlusterIcon className="opp-pipeline-run-list__results-indicator" />
                 </Tooltip>
               ) : null}
@@ -154,6 +154,7 @@ const PipelineRunRowTable = ({
         >
           <Tooltip
             data-test="tooltip-msg"
+            appendTo="inline"
             content={
               <>
                 {plrAnnotations?.[

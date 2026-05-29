@@ -6,5 +6,5 @@ export const tableColumnClasses = {
   status: '',
   description: 'pf-m-hidden pf-m-visible-on-md',
   startTime: 'pf-m-hidden pf-m-visible-on-xl',
-  actions: 'dropdown-kebab-pf pf-v5-c-table__action',
+  actions: 'dropdown-kebab-pf pf-v6-c-table__action',
 };

@@ -52,13 +52,12 @@ const EventListenersKebab: React.FC<EventListenersKebabProps> = ({ obj }) => {
           isExpanded={isOpen}
           id={KEBAB_BUTTON_ID}
           data-test={KEBAB_BUTTON_ID}
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       isOpen={isOpen}
       isPlain={false}
-      popperProps={{ position: 'right' }}
+      popperProps={{ placement: 'bottom-end', appendTo: 'inline' }}
     >
       <DropdownList>{dropdownItems}</DropdownList>
     </Dropdown>
@@ -92,7 +91,7 @@ const EventListenersRow: React.FC<RowProps<K8sResourceCommon>> = ({
       </TableData>
       <TableData
         activeColumnIDs={activeColumnIDs}
-        className="dropdown-kebab-pf pf-v5-c-table__action"
+        className="dropdown-kebab-pf pf-v6-c-table__action"
         id=""
       >
         <EventListenersKebab obj={obj} />

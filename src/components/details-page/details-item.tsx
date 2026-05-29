@@ -54,9 +54,9 @@ const EditButton: React.SFC<EditButtonProps> = (props) => {
           ? `${props.testId}-details-item__edit-button`
           : 'details-item__edit-button'
       }
+      icon={<PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />}
     >
       {props.children}
-      <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
     </Button>
   );
 };
