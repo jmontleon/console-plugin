@@ -1,6 +1,10 @@
 import * as React from 'react';
 import { DndProvider } from 'react-dnd';
-import HTML5Backend from 'react-dnd-html5-backend';
+import { HTML5Backend } from 'react-dnd-html5-backend';
+
+const DndProviderWithChildren = DndProvider as React.FC<
+  React.ComponentProps<typeof DndProvider> & { children: React.ReactNode }
+>;
 
 const withDragDropContext =
   <TProps extends {}>(
@@ -8,9 +12,9 @@ const withDragDropContext =
   ) =>
   (props: TProps) => {
     return (
-      <DndProvider backend={HTML5Backend} context={window}>
+      <DndProviderWithChildren backend={HTML5Backend} context={window}>
         <Component {...props} />
-      </DndProvider>
+      </DndProviderWithChildren>
     );
   };
 

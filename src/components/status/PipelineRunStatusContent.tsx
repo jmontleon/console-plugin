@@ -37,7 +37,7 @@ const PipelineRunStatusContent: React.FC<PipelineRunStatusProps> = ({
             shouldClose={() => setIsPopoverOpen(false)}
             shouldOpen={() => setIsPopoverOpen(true)}
             position={PopoverPosition.auto}
-            appendTo="inline"
+            appendTo={() => document.body}
           >
             <Button variant="plain" className="odc-status-column-text" icon={<PipelineResourceStatus status={status} title={title} />} />
           </Popover>

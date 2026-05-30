@@ -4,6 +4,7 @@ import * as ReactDOM from 'react-dom';
 type GetContainer = Element | null | undefined | (() => Element);
 
 type PortalProps = {
+  children?: React.ReactNode;
   container?: GetContainer;
 };
 

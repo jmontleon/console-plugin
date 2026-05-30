@@ -18,7 +18,7 @@ export type SidebarSectionHeadingProps = {
   text: string;
 };
 
-export const SectionHeading: React.SFC<SectionHeadingProps> = ({
+export const SectionHeading: React.FC<SectionHeadingProps> = ({
   text,
   children,
   style,
@@ -42,7 +42,7 @@ export const SectionHeading: React.SFC<SectionHeadingProps> = ({
   </h2>
 );
 
-export const SidebarSectionHeading: React.SFC<SidebarSectionHeadingProps> = ({
+export const SidebarSectionHeading: React.FC<SidebarSectionHeadingProps> = ({
   text,
   children,
   style,

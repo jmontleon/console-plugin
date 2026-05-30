@@ -127,7 +127,7 @@ const TaskList: React.FC<any> = ({
               </g>
             )}
             {unselectedTaskText !== truncatedTaskText ? (
-              <Tooltip content={unselectedTaskText} triggerRef={textRef} popperProps={{ appendTo: 'inline' }}>
+              <Tooltip content={unselectedTaskText} triggerRef={textRef} appendTo={() => document.body}>
                 {renderText}
               </Tooltip>
             ) : (

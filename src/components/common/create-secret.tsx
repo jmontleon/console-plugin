@@ -54,7 +54,7 @@ class BasicAuthSubformWithTranslation extends React.Component<
   }
 
   render() {
-    const { t } = this.props;
+    const t = this.props.t as (key: string, options?: Record<string, unknown>) => string;
     return (
       <>
         <div className="form-group">
@@ -142,7 +142,7 @@ class SSHAuthSubformWithTranslation extends React.Component<
     );
   }
   render() {
-    const { t } = this.props;
+    const t = this.props.t as (key: string, options?: Record<string, unknown>) => string;
     return (
       <DroppableFileInput
         onChange={this.onFileChange}
@@ -241,7 +241,7 @@ class ConfigEntryFormWithTranslation extends React.Component<
   };
 
   render() {
-    const { t } = this.props;
+    const t = this.props.t as (key: string, options?: Record<string, unknown>) => string;
 
     return (
       <div
@@ -478,7 +478,7 @@ class CreateConfigSubformWithTranslation extends React.Component<
     );
   }
   render() {
-    const { t } = this.props;
+    const t = this.props.t as (key: string, options?: Record<string, unknown>) => string;
     const secretEntriesList = _.map(
       this.state.secretEntriesArray,
       (entryData, index) => {
@@ -492,8 +492,8 @@ class CreateConfigSubformWithTranslation extends React.Component<
                   variant="link"
                   data-test="remove-entry-button"
                 >
-                  <MinusCircleIcon className="co-icon-space-r" />
-                  {t('plugin__pipelines-console-plugin~Remove credentials')}
+                  <><MinusCircleIcon className="co-icon-space-r" />
+                  {t('plugin__pipelines-console-plugin~Remove credentials')}</>
                 </Button>
               </div>
             )}
@@ -516,8 +516,8 @@ class CreateConfigSubformWithTranslation extends React.Component<
           variant="link"
           data-test="add-credentials-button"
         >
-          <PlusCircleIcon className="co-icon-space-r" />
-          {t('plugin__pipelines-console-plugin~Add credentials')}
+          <><PlusCircleIcon className="co-icon-space-r" />
+          {t('plugin__pipelines-console-plugin~Add credentials')}</>
         </Button>
       </>
     );

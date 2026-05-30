@@ -10,7 +10,7 @@ import {
 import { K8sResourceKindReference } from '@openshift-console/dynamic-plugin-sdk';
 import { kindForReference } from '../utils/k8s-utils';
 
-export const Label: React.SFC<LabelProps> = ({ kind, name, value, expand }) => {
+export const Label: React.FC<LabelProps> = ({ kind, name, value, expand }) => {
   const href = `/search?kind=${kind}&q=${
     value ? encodeURIComponent(`${name}=${value}`) : name
   }`;

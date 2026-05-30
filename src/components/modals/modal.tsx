@@ -227,6 +227,7 @@ export type CreateModalLauncherProps = {
 };
 
 export type ModalWrapperProps = {
+  children?: React.ReactNode;
   blocking?: boolean;
   className?: string;
   onClose?: (event?: React.SyntheticEvent) => void;
@@ -245,15 +246,18 @@ export type ModalComponentProps = {
 };
 
 export type ModalTitleProps = {
+  children?: React.ReactNode;
   className?: string;
   close?: (e: React.SyntheticEvent<any, Event>) => void;
 };
 
 export type ModalBodyProps = {
+  children?: React.ReactNode;
   className?: string;
 };
 
 export type ModalFooterProps = {
+  children?: React.ReactNode;
   message?: string;
   errorMessage?: React.ReactNode;
   inProgress: boolean;

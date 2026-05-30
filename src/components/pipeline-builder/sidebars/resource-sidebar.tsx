@@ -30,6 +30,7 @@ type Tab = {
 };
 
 const ResourceSidebarWrapper: React.FC<{
+  children?: React.ReactNode;
   label: string;
   toggleSidebar: () => void;
 }> = (props) => {

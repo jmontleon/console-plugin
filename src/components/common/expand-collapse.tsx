@@ -2,6 +2,7 @@ import * as React from 'react';
 import { ExpandableSection } from '@patternfly/react-core';
 
 interface ExpandCollapseProps {
+  children?: React.ReactNode;
   textExpanded: string;
   textCollapsed: string;
   onToggle?: (isExpanded: boolean) => void;
@@ -15,7 +16,7 @@ export const ExpandCollapse: React.FC<ExpandCollapseProps> = ({
   dataTest,
   children,
 }) => {
-  const [isExpanded, toggleExpandCollapse] = React.useState(false);
+  const [, toggleExpandCollapse] = React.useState(false);
   return (
     <ExpandableSection
       toggleTextExpanded={textExpanded}

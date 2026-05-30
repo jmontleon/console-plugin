@@ -4,6 +4,7 @@ import Portal from './Portal';
 import { useEventListener } from './useEventListener';
 
 type TippyProps = {
+  children?: React.ReactNode;
   placement?:
     | 'bottom-end'
     | 'bottom-start'

@@ -12,7 +12,7 @@ export type RadioInputProps = {
   inline?: boolean;
 } & React.InputHTMLAttributes<any>;
 
-export const RadioInput: React.SFC<RadioInputProps> = (props) => {
+export const RadioInput: React.FC<RadioInputProps> = (props) => {
   const inputProps: React.InputHTMLAttributes<any> = _.omit(props, [
     'title',
     'subTitle',

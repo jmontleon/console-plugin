@@ -48,9 +48,9 @@ const TriggerTemplateSelector: React.FC<TriggerTemplateSelectorProps> = (
       />
       {selection ? (
         <div className="co-break-word odc-trigger-template-selector__confirmationMessage">
-          <Trans t={t}>
-            Are you sure you want to remove <b>{{ selection }}</b> from{' '}
-            <b>{{ pipelineName }}</b>?
+          <Trans t={t} values={{ selection, pipelineName }}>
+            Are you sure you want to remove <b>{'{{selection}}'}</b> from{' '}
+            <b>{'{{pipelineName}}'}</b>?
           </Trans>
         </div>
       ) : (

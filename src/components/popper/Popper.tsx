@@ -47,6 +47,7 @@ const getReference = (reference: Reference): PopperJSReference =>
     : new VirtualReference(reference);
 
 type PopperProps = {
+  children?: React.ReactNode;
   closeOnEsc?: boolean;
   closeOnOutsideClick?: boolean;
   container?: React.ComponentProps<typeof Portal>['container'];

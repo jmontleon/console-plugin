@@ -119,7 +119,7 @@ const PipelineRunRowTable = ({
             <>
               {obj?.metadata?.annotations?.[chainsSignedAnnotation] ===
               'true' ? (
-                <Tooltip content={t('Signed')} appendTo="inline">
+                <Tooltip content={t('Signed')} appendTo={() => document.body}>
                   <div className="opp-pipeline-run-list__signed-indicator">
                     <SignedBadgeIcon />
                   </div>
@@ -131,14 +131,14 @@ const PipelineRunRowTable = ({
               obj?.metadata?.annotations?.[
                 RESOURCE_LOADED_FROM_RESULTS_ANNOTATION
               ] === 'true' ? (
-                <Tooltip content={t('Archived in Tekton results')} appendTo="inline">
+                <Tooltip content={t('Archived in Tekton results')} appendTo={() => document.body}>
                   <div className="opp-pipeline-run-list__results-indicator">
                     <ArchiveIcon />
                   </div>
                 </Tooltip>
               ) : null}
               {obj.spec?.managedBy === PIPELINE_RUN_MANAGED_BY_KUEUE_LABEL ? (
-                <Tooltip content={t('Multicluster Pipeline Run')} appendTo="inline">
+                <Tooltip content={t('Multicluster Pipeline Run')} appendTo={() => document.body}>
                   <MulticlusterIcon className="opp-pipeline-run-list__results-indicator" />
                 </Tooltip>
               ) : null}
@@ -154,7 +154,7 @@ const PipelineRunRowTable = ({
         >
           <Tooltip
             data-test="tooltip-msg"
-            appendTo="inline"
+            appendTo={() => document.body}
             content={
               <>
                 {plrAnnotations?.[

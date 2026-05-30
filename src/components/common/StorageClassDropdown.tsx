@@ -115,9 +115,9 @@ export class StorageClassDropdownInnerWithTranslation extends React.Component<
       return;
     }
 
-    const state = {
+    const state: Pick<StorageClassDropdownInnerState, 'items' | 'title' | 'defaultClass'> = {
       items: {},
-      title: {},
+      title: null,
       defaultClass: '',
     };
     let unorderedItems = {};

@@ -34,6 +34,10 @@ interface StatusIconProps {
 export const StatusIcon: React.FC<StatusIconProps> = ({
   status,
   disableSpin,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  height,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  width,
   ...props
 }) => {
   switch (status) {

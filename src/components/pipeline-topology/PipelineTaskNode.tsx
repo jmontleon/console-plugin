@@ -204,7 +204,7 @@ const PipelineTaskNode: React.FunctionComponent<PipelineTaskNodeProps> = ({
         <Tooltip
           enableFlip={true}
           triggerRef={taskRef}
-          popperProps={{ appendTo: 'inline' }}
+          appendTo={() => document.body}
           content={
             <PipelineVisualizationStepList
               isSpecOverview={!data.status}

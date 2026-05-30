@@ -159,12 +159,12 @@ class ResourceDropdown extends React.Component<ResourceDropdownProps, State> {
       this.setState({
         title: (
           <span className="cos-error-title">
-            {this.props.t(
+            {String(this.props.t(
               'plugin__pipelines-console-plugin~Error loading - {{placeholder}}',
               {
                 placeholder,
               },
-            )}
+            ))}
           </span>
         ),
       });

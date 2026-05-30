@@ -7,7 +7,7 @@ import {
   MenuAction,
   SecondaryButtonAction,
 } from './multi-tab-list-page-types';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom-v5-compat';
 import { getReferenceForModel } from '../pipelines-overview/utils';
 import {
   HorizontalNav,
@@ -37,7 +37,7 @@ const MultiTabListPage: React.FC<MultiTabListPageProps> = ({
 }) => {
   const { t } = useTranslation('plugin__pipelines-console-plugin');
   const { ns } = useParams();
-  const history = useHistory();
+  const navigate = useNavigate();
 
   const onSelectCreateAction = (actionName: string) => {
     const selectedMenuItem: MenuAction = menuActions[actionName];
@@ -53,7 +53,7 @@ const MultiTabListPage: React.FC<MultiTabListPageProps> = ({
       url = selectedMenuItem.onSelection(actionName, selectedMenuItem, url);
     }
     if (url) {
-      history.push(url);
+      navigate(url);
     }
   };
 
