@@ -1,6 +1,6 @@
 import * as React from 'react';
 import {
-  render,
+  render as rtlRender,
   fireEvent,
   screen,
   cleanup,
@@ -8,6 +8,7 @@ import {
   configure,
   act,
 } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom-v5-compat';
 import { cloneDeep, omit } from 'lodash';
 import {
   sampleTaskCatalogItem,
@@ -18,6 +19,9 @@ import PipelineQuickSearchDetails from '../PipelineQuickSearchDetails';
 import { consoleFetch, useFlag } from '@openshift-console/dynamic-plugin-sdk';
 
 configure({ testIdAttribute: 'data-test' });
+
+const render = (ui: React.ReactElement, options?: any) =>
+  rtlRender(<MemoryRouter>{ui}</MemoryRouter>, options);
 
 const coFetchMock = consoleFetch as jest.Mock;
 const useFlagMock = useFlag as jest.Mock;

@@ -42,7 +42,7 @@ export const PropertyPath: React.FC<{
   );
 };
 
-const EditButton: React.SFC<EditButtonProps> = (props) => {
+const EditButton: React.FC<EditButtonProps> = (props) => {
   return (
     <Button
       type="button"
@@ -155,6 +155,7 @@ export const DetailsItem: React.FC<DetailsItemProps> = ({
 };
 
 export type DetailsItemProps = {
+  children?: React.ReactNode;
   canEdit?: boolean;
   defaultValue?: React.ReactNode;
   description?: string;
@@ -170,6 +171,7 @@ export type DetailsItemProps = {
 };
 
 type EditButtonProps = {
+  children?: React.ReactNode;
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   testId?: string;
 };

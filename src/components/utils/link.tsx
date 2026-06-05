@@ -137,7 +137,7 @@ export const ExternalLinkWithCopy: React.FC<ExternalLinkWithCopyProps> = ({
           content={tooltipContent}
           trigger="click mouseenter focus"
           exitDelay={1250}
-          appendTo="inline"
+          appendTo={() => document.body}
         >
           <CTC text={link} onCopy={() => setCopied(true)}>
             <span
@@ -167,6 +167,7 @@ export const LinkifyExternal: React.FC<{ children: React.ReactNode }> = ({
 LinkifyExternal.displayName = 'LinkifyExternal';
 
 type ExternalLinkProps = {
+  children?: React.ReactNode;
   href: string;
   text?: React.ReactNode;
   additionalClassName?: string;

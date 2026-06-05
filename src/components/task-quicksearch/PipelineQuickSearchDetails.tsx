@@ -16,7 +16,7 @@ import {
 import { CheckCircleIcon } from '@patternfly/react-icons/dist/esm/icons/check-circle-icon';
 import { debounce } from 'lodash';
 import { useTranslation } from 'react-i18next';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom-v5-compat';
 import { useFlag } from '@openshift-console/dynamic-plugin-sdk';
 import { getArtifactHubTaskDetails } from '../catalog/apis/artifactHub';
 import {
@@ -48,7 +48,7 @@ const PipelineQuickSearchDetails: React.FC<QuickSearchDetailsRendererProps> = ({
   setFailedTasks,
 }) => {
   const { t } = useTranslation('plugin__pipelines-console-plugin');
-  const history = useHistory();
+  const navigate = useNavigate();
   const isDevConsoleProxyAvailable = useFlag(FLAGS.DEVCONSOLE_PROXY);
   const [selectedVersion, setSelectedVersion] = React.useState<string>();
   const [versions, setVersions] = React.useState(
@@ -193,7 +193,7 @@ const PipelineQuickSearchDetails: React.FC<QuickSearchDetailsRendererProps> = ({
                 variant={ButtonVariant.primary}
                 className="opp-quick-search-details__form-button"
                 onClick={(e) => {
-                  handleCta(e, selectedItem, closeModal, history, {
+                  handleCta(e, selectedItem, closeModal, navigate, {
                     selectedVersion,
                     selectedItem,
                     isDevConsoleProxyAvailable,

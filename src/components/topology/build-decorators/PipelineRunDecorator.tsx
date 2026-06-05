@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { Tooltip, TooltipPosition } from '@patternfly/react-core';
-import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom-v5-compat';
 import {
   AccessReviewResourceAttributes,
   useAccessReview,
@@ -118,7 +118,7 @@ export const ConnectedPipelineRunDecorator: React.FC<
       triggerRef={ref}
       content={tooltipContent}
       position={TooltipPosition.left}
-      appendTo="inline"
+      appendTo={() => document.body}
     >
       <g ref={ref} data-test="PipelineRunDecorator">
         {decoratorContent}

@@ -163,7 +163,7 @@ const PipelinesAverageDurationK8s: React.FC<PipelinesAverageDurationProps> = ({
       (countError && countError.name !== 'AbortError') ||
       (durationError && durationError.name !== 'AbortError');
     setAverageDurationError(
-      hasNonAbortError ? t('Unable to load average duration') : null,
+      hasNonAbortError ? (t('Unable to load average duration') as string) : null,
     );
   }, [countError, durationError]);
 

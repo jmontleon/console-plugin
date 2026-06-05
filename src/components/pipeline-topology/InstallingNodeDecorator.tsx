@@ -16,9 +16,10 @@ const InstallingNodeDecorator: React.FC<InstallingNodeDecoratorProps> = ({
   x,
   y,
 }) => {
-  const iconRef = React.useRef();
+  const iconRef = React.useRef(null);
   return (
-    <Tooltip triggerRef={iconRef} content={content} popperProps={{ appendTo: 'inline' }}>
+    <>
+      <Tooltip triggerRef={iconRef} content={content} appendTo={() => document.body} />
       <g
         ref={iconRef}
         className="opp-installing-node-decorator"
@@ -37,7 +38,7 @@ const InstallingNodeDecorator: React.FC<InstallingNodeDecoratorProps> = ({
           <InProgressIcon className="pipelines-console-plugin__spin" />
         </g>
       </g>
-    </Tooltip>
+    </>
   );
 };
 

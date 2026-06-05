@@ -11,7 +11,7 @@ export const handleCta = async (
   e: React.SyntheticEvent,
   item: CatalogItem,
   closeModal: () => void,
-  history,
+  navigate: (to: string) => void,
   callbackProps: { [key: string]: any } = {},
 ) => {
   e.preventDefault();
@@ -24,5 +24,5 @@ export const handleCta = async (
       selectedItem: item,
     });
     removeQueryArgument('catalogSearch');
-  } else history.push(href);
+  } else navigate(href);
 };

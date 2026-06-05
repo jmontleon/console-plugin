@@ -18,7 +18,7 @@ interface ShortcutProps {
   dragNdrop?: boolean;
 }
 
-export const ShortcutCommand: React.FC = ({ children }) => (
+export const ShortcutCommand: React.FC<{ children?: React.ReactNode; 'data-test-id'?: string }> = ({ children }) => (
   <span className="ocs-shortcut__command">
     <kbd className="co-kbd">{children}</kbd>
   </span>

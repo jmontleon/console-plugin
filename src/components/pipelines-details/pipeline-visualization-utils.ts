@@ -1,3 +1,4 @@
+import * as dagre from 'dagre';
 import {
   DagreLayout,
   EdgeModel,

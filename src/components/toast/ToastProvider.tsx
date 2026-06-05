@@ -7,7 +7,7 @@ import {
 } from '@patternfly/react-core';
 import { ToastOptions, ToastContext, ToastContextType } from './ToastContext';
 
-export const ToastProvider: React.FC = ({ children }) => {
+export const ToastProvider: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
   const [toasts, setToasts] = React.useState<ToastOptions[]>([]);
 
   const removeToast = React.useCallback((id: string) => {

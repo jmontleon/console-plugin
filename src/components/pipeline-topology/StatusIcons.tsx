@@ -57,7 +57,7 @@ export const StatusIcon: React.FC<StatusIconProps> = ({
       return <HourglassHalfIcon {...props} />;
 
     case ComputedStatus.Cancelled:
-      return <YellowExclamationTriangleIcon {...props} />;
+      return <YellowExclamationTriangleIcon />;
 
     case ComputedStatus.Skipped:
       return <AngleDoubleRightIcon {...props} />;

@@ -22,8 +22,8 @@ const RemoveTriggerForm: React.FC<RemoveTriggerFormProps> = (props) => {
       </SplitItem>
       <SplitItem isFilled>
         <p className="co-break-word">
-          <Trans t={t}>
-            Select the trigger to remove from pipeline <b>{{ pipelineName }}</b>
+          <Trans t={t} values={{ pipelineName }}>
+            Select the trigger to remove from pipeline <b>{'{{pipelineName}}'}</b>
             .
           </Trans>
         </p>

@@ -491,8 +491,8 @@ class CreateConfigSubformWithTranslation extends React.Component<
                   type="button"
                   variant="link"
                   data-test="remove-entry-button"
+                  icon={<MinusCircleIcon className="co-icon-space-r" />}
                 >
-                  <MinusCircleIcon className="co-icon-space-r" />
                   {t('plugin__pipelines-console-plugin~Remove credentials')}
                 </Button>
               </div>
@@ -515,8 +515,8 @@ class CreateConfigSubformWithTranslation extends React.Component<
           type="button"
           variant="link"
           data-test="add-credentials-button"
+          icon={<PlusCircleIcon className="co-icon-space-r" />}
         >
-          <PlusCircleIcon className="co-icon-space-r" />
           {t('plugin__pipelines-console-plugin~Add credentials')}
         </Button>
       </>

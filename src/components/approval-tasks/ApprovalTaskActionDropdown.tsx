@@ -173,7 +173,7 @@ const ApprovalTaskActionDropdown: React.FC<ApprovalTaskActionDropdownProps> = ({
         )}
         isOpen={isOpen && !isDropdownDisabled}
         isPlain={false}
-        popperProps={{ placement: 'end' }}
+        popperProps={{ placement: 'bottom-end' }}
       >
         <DropdownList>{dropdownItems}</DropdownList>
       </Dropdown>
@@ -196,7 +196,7 @@ const ApprovalTaskActionDropdown: React.FC<ApprovalTaskActionDropdownProps> = ({
       )}
       isOpen={isOpen}
       isPlain={false}
-      popperProps={{ placement: 'end' }}
+      popperProps={{ placement: 'bottom-end' }}
     >
       <DropdownList>{dropdownItems}</DropdownList>
     </Dropdown>

@@ -85,6 +85,8 @@ const config: Config.InitialOptions = {
     '@console/*': '<rootDir>/__mocks__/dummy.ts',
     '\\.(css|less|scss|svg)$': '<rootDir>/__mocks__/dummy.ts',
     'react-i18next': '<rootDir>/__mocks__/react-i18next.ts',
+    '^react-router-dom$': 'react-router-dom-v5-compat',
+    '^react-redux$': '<rootDir>/__mocks__/react-redux.ts',
   },
 
   // An array of regexp pattern strings, matched against all module paths before considered 'visible' to the module loader
@@ -130,13 +132,14 @@ const config: Config.InitialOptions = {
 
   // The paths to modules that run some code to configure or set up the testing environment before each test
   setupFiles: [
+    './jest-polyfills.js',
     './__mocks__/serverFlags.js',
     'jest-canvas-mock',
     './before-tests.ts',
   ],
 
   // A list of paths to modules that run some code to configure or set up the testing framework before each test
-  // setupFilesAfterEnv: [],
+  setupFilesAfterEnv: ['@testing-library/jest-dom'],
 
   // The number of seconds after which a test is considered as slow and reported as such in the results.
   // slowTestThreshold: 5,

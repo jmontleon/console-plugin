@@ -9,7 +9,7 @@ export type ResourceNameProps = {
   name: string;
 };
 
-export const ResourceName: React.SFC<ResourceNameProps> = (props) => (
+export const ResourceName: React.FC<ResourceNameProps> = (props) => (
   <span className="co-resource-item">
     <ResourceIcon kind={props.kind} />{' '}
     <span className="co-resource-item__resource-name">{props.name}</span>

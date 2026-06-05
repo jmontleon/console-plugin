@@ -1,6 +1,6 @@
 import * as React from 'react';
 import { debounce } from 'lodash-es';
-import { useHistory } from 'react-router';
+import { useNavigate } from 'react-router-dom-v5-compat';
 import { ResizeDirection } from 're-resizable';
 import { Rnd } from 'react-rnd';
 import { CatalogItem, useFlag } from '@openshift-console/dynamic-plugin-sdk';
@@ -56,7 +56,7 @@ const QuickSearchModalBody: React.FC<QuickSearchModalBodyProps> = ({
   const DEFAULT_HEIGHT_WITH_ITEMS = 483;
   const MIN_HEIGHT = 240;
   const MIN_WIDTH = 225;
-  const history = useHistory();
+  const navigate = useNavigate();
   const isDevConsoleProxyAvailable = useFlag(FLAGS.DEVCONSOLE_PROXY);
   const [catalogItems, setCatalogItems] = React.useState<CatalogItem[]>(null);
   const [catalogTypes, setCatalogTypes] = React.useState<CatalogType[]>([]);
@@ -235,9 +235,9 @@ const QuickSearchModalBody: React.FC<QuickSearchModalBodyProps> = ({
         (link) => link.catalogType === id,
       );
       if (activeViewAllLink) {
-        history.push(activeViewAllLink.to);
+        navigate(activeViewAllLink.to);
       } else if (selectedItem) {
-        handleCta(e, selectedItem, closeModal, history, {
+        handleCta(e, selectedItem, closeModal, navigate, {
           callback,
           setFailedTasks,
           namespace,

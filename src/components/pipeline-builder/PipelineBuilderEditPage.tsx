@@ -23,7 +23,7 @@ const PipelineBuilderEditPage: React.FC = (props) => {
         setEditPipeline(res);
       })
       .catch(() => {
-        setError(t('Unable to load Pipeline'));
+        setError(t('Unable to load Pipeline') as string);
       });
   }, [pipelineName, ns, t]);
 
