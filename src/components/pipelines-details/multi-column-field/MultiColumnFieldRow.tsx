@@ -73,9 +73,8 @@ const DEFAULT_ROW_RENDERER = ({
               isInline
               onClick={!disableDeleteRow ? onDelete : undefined}
               isAriaDisabled={disableDeleteRow}
-            >
-              <MinusCircleIcon />
-            </Button>
+              icon={<MinusCircleIcon />}
+            />
           </Tooltip>
         </div>
       )}

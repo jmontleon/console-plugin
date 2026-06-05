@@ -18,7 +18,7 @@ const InstallingNodeDecorator: React.FC<InstallingNodeDecoratorProps> = ({
 }) => {
   const iconRef = React.useRef();
   return (
-    <Tooltip triggerRef={iconRef} content={content}>
+    <Tooltip triggerRef={iconRef} content={content} popperProps={{ appendTo: 'inline' }}>
       <g
         ref={iconRef}
         className="opp-installing-node-decorator"

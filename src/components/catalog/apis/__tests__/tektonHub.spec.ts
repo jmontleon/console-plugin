@@ -190,7 +190,7 @@ xdescribe('useInClusterTektonHubURLs:', () => {
     });
 
     (useK8sGet as jest.Mock).mockReturnValue([sampleTektonHubCR, true, '']);
-    act(() => {
+    await act(() => {
       rerender();
     });
     expect(result.current).toEqual({

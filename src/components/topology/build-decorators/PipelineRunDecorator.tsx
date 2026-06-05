@@ -60,7 +60,7 @@ export const ConnectedPipelineRunDecorator: React.FC<
     namespace: pipeline.metadata.namespace,
     verb: 'create',
   };
-  const canStartPipeline = useAccessReview(defaultAccessReview, impersonate);
+  const [canStartPipeline] = useAccessReview(defaultAccessReview, impersonate);
 
   let ariaLabel;
   let tooltipContent;
@@ -118,6 +118,7 @@ export const ConnectedPipelineRunDecorator: React.FC<
       triggerRef={ref}
       content={tooltipContent}
       position={TooltipPosition.left}
+      appendTo="inline"
     >
       <g ref={ref} data-test="PipelineRunDecorator">
         {decoratorContent}

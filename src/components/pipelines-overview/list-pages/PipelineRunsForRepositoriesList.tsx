@@ -28,9 +28,7 @@ const PipelineRunsForRepositoriesList: React.FC<
 > = ({ summaryData, summaryDataFiltered, loaded }) => {
   const { t } = useTranslation('plugin__pipelines-console-plugin');
   const EmptyMsg = () => (
-    <EmptyState variant={EmptyStateVariant.lg}>
-      {t('No PipelineRuns found')}
-    </EmptyState>
+    <EmptyState variant={EmptyStateVariant.lg} titleText={t('No PipelineRuns found')} />
   );
 
   const plrColumns = React.useMemo<TableColumn<SummaryProps>[]>(

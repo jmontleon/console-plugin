@@ -63,7 +63,7 @@ export const K8sCommonKebabMenu = (obj: K8sResourceCommon, model: K8sModel) => {
       key={KEBAB_ACTION_EDIT_ANNOTATIONS_ID}
       component="button"
       onClick={() => launchAnnotationsModal()}
-      isDisabled={!canEditResource[0]}
+      isDisabled={!canEditResource}
       data-test-action={KEBAB_ACTION_EDIT_ANNOTATIONS_ID}
     >
       {t('Edit annotations')}
@@ -72,7 +72,7 @@ export const K8sCommonKebabMenu = (obj: K8sResourceCommon, model: K8sModel) => {
       key={KEBAB_ACTION_EDIT_ID}
       component="button"
       onClick={() => navigate(editURL)}
-      isDisabled={!canEditResource[0]}
+      isDisabled={!canEditResource}
       data-test-action={KEBAB_ACTION_EDIT_ID}
     >
       {t('Edit {{resourceKind}}', { resourceKind: model.kind })}
@@ -81,7 +81,7 @@ export const K8sCommonKebabMenu = (obj: K8sResourceCommon, model: K8sModel) => {
       key={KEBAB_ACTION_DELETE_ID}
       component="button"
       onClick={launchDeleteModal}
-      isDisabled={!canDeleteResource[0]}
+      isDisabled={!canDeleteResource}
       data-test-action={KEBAB_ACTION_DELETE_ID}
     >
       {t('Delete {{resourceKind}}', { resourceKind: model.kind })}

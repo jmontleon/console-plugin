@@ -138,15 +138,14 @@ const LogsWrapperComponent: React.FC<
   return (
     <div
       ref={fullscreenRef}
-      className="pf-v5-u-pr-xl pf-v5-u-display-flex pf-v5-u-flex-direction-column pf-v5-u-h-100 pf-v5-u-w-100"
+      className="pf-v6-u-pr-xl pf-v6-u-display-flex pf-v6-u-flex-direction-column pf-v6-u-h-100 pf-v6-u-w-100"
     >
       <div
-        className={`pf-v5-l-flex pf-m-gap-md pf-m-align-items-center pf-m-justify-content-flex-end ${
+        className={`pf-v6-l-flex pf-m-gap-md pf-m-align-items-center pf-m-justify-content-flex-end ${
           isFullscreen ? 'pf-v5-u-background-color-100 pf-v5-u-p-sm' : ''
         }`}
       >
-        <Button variant="link" onClick={downloadLogs} isInline>
-          <DownloadIcon className="pf-v5-u-mr-xs" />
+        <Button variant="link" onClick={downloadLogs} isInline icon={<DownloadIcon className="pf-v6-u-mr-xs" />}>
           {t('Download')}
         </Button>
         <div>|</div>
@@ -157,9 +156,9 @@ const LogsWrapperComponent: React.FC<
               onClick={startDownloadAll}
               isDisabled={downloadAllStatus}
               isInline
+              icon={<DownloadIcon />}
             >
-              <span className="pf-v5-l-flex pf-m-row pf-m-gap-sm pf-m-align-items-center">
-                <DownloadIcon />
+              <span className="pf-v6-l-flex pf-m-row pf-m-gap-sm pf-m-align-items-center">
                 <span>{downloadAllLabel || t('Download all')}</span>
                 {downloadAllStatus && <LoadingInline />}
               </span>
@@ -168,22 +167,12 @@ const LogsWrapperComponent: React.FC<
           </>
         )}
         {fullscreenToggle && (
-          <Button variant="link" onClick={fullscreenToggle} isInline>
-            {isFullscreen ? (
-              <>
-                <CompressIcon className="pf-v5-u-mr-xs" />
-                {t('Collapse')}
-              </>
-            ) : (
-              <>
-                <ExpandIcon className="pf-v5-u-mr-xs" />
-                {t('Expand')}
-              </>
-            )}
+          <Button variant="link" onClick={fullscreenToggle} isInline icon={isFullscreen ? <CompressIcon className="pf-v6-u-mr-xs" /> : <ExpandIcon className="pf-v6-u-mr-xs" />}>
+            {isFullscreen ? t('Collapse') : t('Expand')}
           </Button>
         )}
       </div>
-      <div className="pf-v5-u-flex-1">
+      <div className="pf-v6-u-flex-1">
         {!effectiveError ? (
           <MultiStreamLogs
             {...props}

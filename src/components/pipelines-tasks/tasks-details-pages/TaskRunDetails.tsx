@@ -17,11 +17,11 @@ const TaskRunDetails: React.FC<TaskRunDetailsProps> = ({ obj: taskRun }) => {
 
   return (
     <>
-      <PageSection isFilled variant="light">
+      <PageSection isFilled variant="default">
         <TaskRunDetailsSection taskRun={taskRun} />
       </PageSection>
       {taskRun?.status?.taskResults || taskRun?.status?.results ? (
-        <PageSection isFilled variant="light">
+        <PageSection isFilled variant="default">
           <ResultsList
             results={taskRun.status?.taskResults || taskRun.status?.results}
             resourceName={t(TaskRunModel.labelKey)}

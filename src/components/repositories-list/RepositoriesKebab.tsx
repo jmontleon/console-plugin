@@ -41,9 +41,8 @@ const RepositoriesKebab: React.FC<RepositoriesKebabProps> = ({ obj }) => {
           isExpanded={isOpen}
           id={KEBAB_BUTTON_ID}
           data-test={KEBAB_BUTTON_ID}
-        >
-          <EllipsisVIcon />
-        </MenuToggle>
+          icon={<EllipsisVIcon />}
+        />
       )}
       isOpen={isOpen}
       isPlain={false}

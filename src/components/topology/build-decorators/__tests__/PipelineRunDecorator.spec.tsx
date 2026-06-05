@@ -78,7 +78,7 @@ describe('ConnectedPipelineRunDecorator (RTL)', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    mockUseAccessReview.mockReturnValue(true);
+    mockUseAccessReview.mockReturnValue([true, true]);
     mockUseTaskRunsK8s.mockReturnValue([[], true]);
     mockGetTaskRunsOfPipelineRun.mockReturnValue([]);
   });
@@ -128,7 +128,7 @@ describe('ConnectedPipelineRunDecorator (RTL)', () => {
   });
 
   it('renders a non-clickable bubble when no PipelineRuns and no permission', () => {
-    mockUseAccessReview.mockReturnValue(false);
+    mockUseAccessReview.mockReturnValue([false, true]);
     mockStatus.mockImplementationOnce(() => (
       <div aria-label="Pipeline not started">Pipeline not started</div>
     ));

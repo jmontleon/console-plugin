@@ -63,7 +63,7 @@ const PipelineRunItem: React.FC<PipelineRunItemProps> = ({ pipelineRun }) => {
         <GridItem span={3}>
           <Status status={pipelineRunStatus(pipelineRun) || 'Pending'} />
         </GridItem>
-        <GridItem span={3} className="pf-v6-u-text-align-right">
+        <GridItem span={3} style={{ textAlign: 'right' }}>
           <Link to={`${path}/logs`}>{t('View logs')}</Link>
         </GridItem>
         {logDetails && (

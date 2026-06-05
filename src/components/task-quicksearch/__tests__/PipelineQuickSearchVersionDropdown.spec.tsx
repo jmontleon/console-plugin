@@ -6,7 +6,6 @@ import {
   configure,
   fireEvent,
   screen,
-  act,
 } from '@testing-library/react';
 import { omit } from 'lodash';
 import { sampleTaskCatalogItem } from './catalog-item-data';
@@ -84,9 +83,9 @@ describe('pipelineQuickSearchVersionDropdown', () => {
     );
     const taskDropdown = queryByTestId('task-version');
     fireEvent.click(taskDropdown);
-    const latest = screen.getByText('0.2');
+    const latest = await screen.findByText('0.2');
     fireEvent.click(latest);
-    act(() => {
+    await waitFor(() => {
       expect(onChange).toHaveBeenCalledWith('0.2');
     });
   });

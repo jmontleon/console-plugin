@@ -54,7 +54,10 @@ const ResultsList: React.FC<ResultsListProps> = ({
         </Table>
       ) : (
         <Bullseye>
-          <EmptyState variant={EmptyStateVariant.full}>
+          <EmptyState
+              variant={EmptyStateVariant.full}
+              titleText={t('No results available')}
+          >
             <EmptyStateBody>
               {t('No {{resourceName}} results available due to failure', {
                 resourceName,

@@ -3,9 +3,10 @@ import {
   FormGroup,
   Flex,
   FlexItem,
-  Text,
+  Content,
   FormSection,
-  Tile,
+  Card,
+  CardTitle,
 } from '@patternfly/react-core';
 import { FormikValues, useFormikContext } from 'formik';
 import * as _ from 'lodash';
@@ -37,39 +38,43 @@ const ConfigTypeSection: React.FC<ConfigTypeSectionProps> = ({
 
   return (
     <>
-      <Text>
+      <Content>
         {t(
           'A GitHub App is already set up for this cluster. To use it, install the GitHub app on your personal account or GitHub organization.',
         )}
-      </Text>
-      <FormSection className="pf-v5-u-mt-0">
+      </Content>
+      <FormSection className="pf-v6-u-mt-0">
         <FormGroup fieldId="method">
           <Flex>
             <FlexItem span={3}>
-              <Tile
-                data-test="github"
-                title={t('Use GitHub App')}
+              <Card
+                isClickable
+                isClicked={method === PacConfigurationTypes.GITHUB}
                 onClick={() =>
                   setFieldValue(
                     `${fieldPrefix}method`,
                     PacConfigurationTypes.GITHUB,
                   )
                 }
-                isSelected={method === PacConfigurationTypes.GITHUB}
-              />
+                data-test="github"
+              >
+                <CardTitle>{t('Use GitHub App')}</CardTitle>
+              </Card>
             </FlexItem>
             <FlexItem span={3}>
-              <Tile
-                data-test="webhook"
-                title={t('Setup a webhook')}
+              <Card
+                isClickable
+                isClicked={method === PacConfigurationTypes.WEBHOOK}
                 onClick={() =>
                   setFieldValue(
                     `${fieldPrefix}method`,
                     PacConfigurationTypes.WEBHOOK,
                   )
                 }
-                isSelected={method === PacConfigurationTypes.WEBHOOK}
-              />
+                data-test="webhook"
+              >
+                <CardTitle>{t('Setup a webhook')}</CardTitle>
+              </Card>
             </FlexItem>
           </Flex>
         </FormGroup>

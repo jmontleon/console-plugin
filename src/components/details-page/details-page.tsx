@@ -130,11 +130,11 @@ export const ResourceSummary: React.FC<ResourceSummaryProps> = ({
               isInline
               onClick={annotationsModalLauncher}
               variant="link"
+              icon={<PencilAltIcon className="co-icon-space-l pf-v6-c-button-icon--plain" />}
             >
               {t('{{count}} annotation', {
                 count: _.size(metadata.annotations),
               })}
-              <PencilAltIcon className="co-icon-space-l pf-v5-c-button-icon--plain" />
             </Button>
           ) : (
             t('{{count}} annotation', {
